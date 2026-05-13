@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>影刀飞行伙伴-工单监听</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Microsoft YaHei", Arial, sans-serif;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f3f6fb;
+        color: #1f2937;
+      }
+
+      .card {
+        width: 420px;
+        max-width: calc(100vw - 32px);
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+        padding: 20px;
+      }
+
+      .header {
+        margin-bottom: 16px;
+      }
+
+      .title {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 700;
+      }
+
+      .subtitle {
+        margin: 6px 0 0;
+        font-size: 13px;
+        color: #6b7280;
+      }
+
+      .section {
+        border-top: 1px solid #e5e7eb;
+        padding-top: 16px;
+        margin-top: 16px;
+      }
+
+      .section:first-of-type {
+        border-top: 0;
+        padding-top: 0;
+        margin-top: 0;
+      }
+
+      .section-title {
+        margin: 0 0 12px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .field {
+        margin-bottom: 12px;
+      }
+
+      .field:last-child {
+        margin-bottom: 0;
+      }
+
+      .label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .switch {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .input,
+      .input-row .input,
+      .button {
+        box-sizing: border-box;
+        min-height: 40px;
+        border-radius: 10px;
+      }
+
+      .input {
+        width: 100%;
+        border: 1px solid #d1d5db;
+        padding: 0 12px;
+        font-size: 14px;
+      }
+
+      .input-row {
+        display: flex;
+        gap: 8px;
+      }
+
+      .input-row .input {
+        flex: 1;
+      }
+
+      .button {
+        border: 0;
+        padding: 0 14px;
+        background: #2563eb;
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .button.secondary {
+        background: #e5edff;
+        color: #1d4ed8;
+      }
+
+      .hint {
+        margin-top: 6px;
+        font-size: 12px;
+        color: #6b7280;
+        line-height: 1.5;
+      }
+
+      .status {
+        min-height: 20px;
+        margin-top: 16px;
+        font-size: 13px;
+        color: #2563eb;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="header">
+        <h1 class="title">影刀飞行伙伴-工单监听</h1>
+        <p class="subtitle">监听新工单并支持飞书提醒</p>
+      </div>
+
+      <section class="section">
+        <h2 class="section-title">监听设置</h2>
+
+        <div class="field switch">
+          <label class="label" for="monitorEnabled">启用监听</label>
+          <input id="monitorEnabled" type="checkbox">
+        </div>
+
+        <div class="field">
+          <label class="label" for="pollIntervalSec">轮询间隔（秒）</label>
+          <input id="pollIntervalSec" class="input" type="number" min="15" step="15">
+          <div class="hint">建议 60 秒，首次默认静默建立基线。</div>
+        </div>
+
+        <div class="field switch">
+          <label class="label" for="monitorScheduleEnabled">仅在指定时段监听</label>
+          <input id="monitorScheduleEnabled" type="checkbox">
+        </div>
+
+        <div class="field">
+          <label class="label" for="monitorStartTime">监控时段</label>
+          <div class="input-row">
+            <input id="monitorStartTime" class="input" type="time">
+            <input id="monitorEndTime" class="input" type="time">
+          </div>
+          <div class="hint">只在该时段执行接口监听和新工单飞书提醒，支持跨天，例如 22:00 - 06:00。</div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="token">备用 Token</label>
+          <div class="input-row">
+            <input id="token" class="input" type="text" placeholder="Bearer Token">
+            <button id="fetchTokenButton" class="button secondary" type="button">获取 Token</button>
+          </div>
+          <div class="hint">仅在自动复用登录态失败时使用。</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">飞书通知</h2>
+
+        <div class="field switch">
+          <label class="label" for="feishuEnabled">启用飞书提醒</label>
+          <input id="feishuEnabled" type="checkbox">
+        </div>
+
+        <div class="field">
+          <label class="label" for="feishuWebhook">Webhook 地址</label>
+          <input id="feishuWebhook" class="input" type="text" placeholder="https://open.feishu.cn/open-apis/bot/v2/hook/...">
+        </div>
+
+        <div class="field">
+          <label class="label" for="feishuSecret">签名密钥</label>
+          <input id="feishuSecret" class="input" type="text" placeholder="签名校验 Secret">
+          <div class="hint">开启签名校验后，插件会自动带上 timestamp 和 sign。</div>
+        </div>
+      </section>
+
+      <button id="saveButton" class="button" type="button">保存设置</button>
+      <div id="status" class="status"></div>
+    </main>
+
+    <script type="module" src="./options.js"></script>
+  </body>
+</html>

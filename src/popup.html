@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>影刀飞行伙伴-工单监听</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Microsoft YaHei", Arial, sans-serif;
+      }
+
+      body {
+        margin: 0;
+        min-width: 360px;
+        background: #f3f6fb;
+        color: #1f2937;
+      }
+
+      .card {
+        padding: 16px;
+      }
+
+      .panel {
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+        padding: 16px;
+      }
+
+      .title {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .subtitle {
+        margin: 6px 0 0;
+        font-size: 12px;
+        color: #6b7280;
+      }
+
+      .section {
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px solid #e5e7eb;
+      }
+
+      .section-title {
+        margin: 0 0 10px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .status-list {
+        display: grid;
+        gap: 8px;
+        font-size: 13px;
+      }
+
+      .status-item {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .status-item span:last-child {
+        text-align: right;
+      }
+
+      .toggle-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .toggle-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .actions {
+        display: grid;
+        gap: 8px;
+      }
+
+      .button {
+        min-height: 38px;
+        border: 0;
+        border-radius: 10px;
+        background: #2563eb;
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .button.secondary {
+        background: #e5edff;
+        color: #1d4ed8;
+      }
+
+      .tickets {
+        display: grid;
+        gap: 8px;
+      }
+
+      .ticket-item {
+        width: 100%;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        background: #ffffff;
+        padding: 10px;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .ticket-code {
+        font-size: 12px;
+        color: #2563eb;
+      }
+
+      .ticket-title {
+        margin-top: 4px;
+        font-size: 13px;
+        color: #111827;
+      }
+
+      .empty,
+      .feedback {
+        font-size: 12px;
+        color: #6b7280;
+      }
+
+      .feedback {
+        min-height: 18px;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <section class="panel">
+        <header>
+          <h1 class="title">影刀飞行伙伴-工单监听</h1>
+          <p class="subtitle">快速状态与提醒</p>
+        </header>
+
+        <section class="section">
+          <h2 class="section-title">快捷开关</h2>
+          <div class="toggle-list">
+            <label class="toggle-row" for="monitorEnabledToggle">
+              <span>开启监听</span>
+              <input id="monitorEnabledToggle" type="checkbox">
+            </label>
+            <label class="toggle-row" for="feishuEnabledToggle">
+              <span>启用飞书提醒</span>
+              <input id="feishuEnabledToggle" type="checkbox">
+            </label>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">状态</h2>
+          <div id="statusList" class="status-list"></div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">快捷操作</h2>
+          <div class="actions">
+            <button id="sendTestFeishuButton" class="button" type="button">发送测试飞书</button>
+            <button id="fetchTokenButton" class="button secondary" type="button">获取 Token</button>
+            <button id="openOptionsButton" class="button secondary" type="button">打开设置</button>
+          </div>
+          <div id="feedback" class="feedback"></div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">最近 5 条工单</h2>
+          <div id="latestTickets" class="tickets"></div>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./popup.js"></script>
+  </body>
+</html>
